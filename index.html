@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Youth Space — Nik AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;--bg2:#111111;--bg3:#181818;
+  --border:#1e1e1e;--border2:#2a2a2a;--border3:#333333;
+  --text:#e8e8e8;--text2:#b0b0b0;--muted:#6b6b6b;
+  --purple:#7c3aed;--purple2:#6d28d9;--purple-light:#a855f7;
+  --purple-dim:rgba(124,58,237,0.12);--purple-glow:rgba(124,58,237,0.35);
+  --orange:#f97316;--green:#22c55e;--red:#ef4444;
+  --shadow:rgba(0,0,0,.6);
+}
+body.light{
+  --bg:#f5f4f9;--bg2:#ffffff;--bg3:#eeecf7;
+  --border:#dddae8;--border2:#ccc9dd;--border3:#b8b5cc;
+  --text:#1a1730;--text2:#4a4768;--muted:#8e8aaa;
+  --purple:#6d28d9;--purple2:#5b21b6;--purple-light:#7c3aed;
+  --purple-dim:rgba(109,40,217,0.10);--purple-glow:rgba(109,40,217,0.22);
+  --shadow:rgba(80,60,120,.10);
+}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100vh;overflow:hidden;font-size:14px;transition:background .3s,color .3s;}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:10px}
+
+/* TOPBAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:52px;background:var(--bg);border-bottom:1px solid var(--border);flex-shrink:0;transition:background .3s,border-color .3s;}
+.logo{display:flex;align-items:center;gap:8px;}
+.logo-icon{width:28px;height:28px;background:var(--purple);border-radius:7px;display:flex;align-items:center;justify-content:center;font-style:italic;font-weight:900;font-size:13px;color:#fff;box-shadow:0 0 14px var(--purple-glow);}
+.logo-text{font-size:15px;font-weight:700;letter-spacing:-.5px;color:var(--text)}
+.logo-text span{color:var(--muted);font-weight:300}
+.topbar-right{display:flex;align-items:center;gap:8px;}
+.theme-btn{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--muted);cursor:pointer;padding:6px 8px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.theme-btn:hover{border-color:var(--purple);color:var(--purple-light)}
+.sidebar-toggle{display:none;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--muted);cursor:pointer;padding:6px 8px;align-items:center;justify-content:center;transition:all .2s;}
+.sidebar-toggle:hover{border-color:var(--purple);color:var(--purple-light)}
+
+/* LAYOUT */
+.app{display:flex;flex:1;overflow:hidden;position:relative;}
+
+/* SIDEBAR */
+.nik-right{width:240px;flex-shrink:0;border-left:1px solid var(--border);padding:14px 12px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;transition:background .3s,border-color .3s;}
+.nik-info-card{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:12px}
+.nik-info-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}
+.nik-info-row:last-child{margin-bottom:0}
+.nik-info-lbl{color:var(--muted)}
+.nik-info-val{color:var(--text);font-weight:600}
+.nik-info-val.green{color:var(--green)}
+.panel-card{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:12px}
+.panel-card-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text2);margin-bottom:9px;}
+.action-item{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:12px;color:var(--text2);margin-bottom:6px;transition:border-color .2s}
+.action-item:hover{border-color:var(--purple)}
+.action-item:last-child{margin-bottom:0}
+.stat-item{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;font-size:12px}
+.stat-item:last-child{margin-bottom:0}
+.stat-item-lbl{display:flex;align-items:center;gap:7px;color:var(--text2)}
+.stat-item-val{font-weight:700;color:var(--text)}
+
+/* CHAT */
+.nik-chat{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.nik-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;transition:border-color .3s;}
+.nik-header-left{display:flex;align-items:center;gap:10px}
+.nik-avatar{width:38px;height:38px;background:var(--purple);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px var(--purple-glow);flex-shrink:0}
+.nik-name{font-size:13px;font-weight:700;color:var(--text)}
+.nik-status{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-top:1px}
+.online-dot{width:6px;height:6px;background:var(--green);border-radius:50%;flex-shrink:0;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}60%{box-shadow:0 0 0 5px rgba(34,197,94,0)}}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{display:flex;animation:msgIn .2s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg.bot{justify-content:flex-start}.msg.user{justify-content:flex-end}
+.msg-bubble{max-width:72%;padding:11px 13px;border-radius:16px;font-size:13px;line-height:1.6}
+.msg.bot .msg-bubble{background:var(--bg3);border:1px solid var(--border);border-top-left-radius:4px;display:flex;gap:9px}
+.msg.user .msg-bubble{background:var(--purple);color:#fff;border-top-right-radius:4px}
+.msg-bot-icon{width:22px;height:22px;background:var(--purple);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 8px var(--purple-glow);margin-top:1px}
+.msg-text{color:var(--text)}
+.msg-time{font-size:9px;color:var(--muted);margin-top:3px;display:block}
+.msg.user .msg-time{color:rgba(255,255,255,.5)}
+.msg-audio-bubble{display:flex;align-items:center;gap:9px;min-width:180px;}
+.audio-play-btn{width:28px;height:28px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.audio-waveform{flex:1;height:24px;display:flex;align-items:center;gap:2px;overflow:hidden}
+.audio-bar{width:3px;border-radius:2px;background:rgba(255,255,255,.7);flex-shrink:0}
+.audio-duration{font-size:10px;color:rgba(255,255,255,.65);min-width:26px;text-align:right}
+
+/* INPUT */
+.chat-input-area{padding:10px 14px 14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:7px;background:var(--bg);flex-shrink:0;transition:background .3s,border-color .3s;}
+.recording-bar{display:none;align-items:center;gap:8px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:10px;padding:8px 12px;}
+.recording-bar.active{display:flex}
+.rec-dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0;animation:recBlink .8s ease infinite}
+@keyframes recBlink{0%,100%{opacity:1}50%{opacity:.2}}
+.rec-label{font-size:12px;color:var(--red);font-weight:600}
+.rec-waveform{display:flex;align-items:center;gap:2px;height:18px;flex:1}
+.rec-wave-bar{width:3px;border-radius:2px;background:var(--red);opacity:.5}
+.rec-timer{font-size:12px;color:var(--muted);flex-shrink:0}
+.rec-cancel{background:none;border:1px solid var(--border2);border-radius:6px;padding:4px 9px;font-size:11px;color:var(--muted);cursor:pointer;font-family:'Poppins',sans-serif;transition:all .2s;flex-shrink:0}
+.rec-cancel:hover{border-color:var(--red);color:var(--red)}
+.rec-send{background:var(--red);border:none;border-radius:6px;padding:4px 11px;font-size:11px;color:#fff;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;flex-shrink:0}
+.audio-preview{display:none;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:8px 12px;}
+.audio-preview.active{display:flex}
+.preview-label{font-size:12px;color:var(--text2);font-weight:600;flex:1}
+.preview-dur{font-size:11px;color:var(--muted);flex-shrink:0}
+.preview-discard{background:none;border:1px solid var(--border2);border-radius:6px;padding:4px 9px;font-size:11px;color:var(--muted);cursor:pointer;font-family:'Poppins',sans-serif;flex-shrink:0;transition:border-color .2s}
+.preview-discard:hover{border-color:var(--red);color:var(--red)}
+.preview-send{background:var(--purple);border:none;border-radius:6px;padding:4px 13px;font-size:11px;color:#fff;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;flex-shrink:0;display:flex;align-items:center;gap:5px}
+.chat-input-row{display:flex;align-items:center;gap:7px}
+.chat-input{flex:1;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:10px 13px;color:var(--text);font-family:'Poppins',sans-serif;font-size:13px;outline:none;transition:border-color .2s,background .3s;}
+.chat-input:focus{border-color:var(--purple)}
+.chat-input::placeholder{color:var(--muted)}
+.mic-btn{width:38px;height:38px;border-radius:9px;border:1px solid var(--border2);background:var(--bg2);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
+.mic-btn:hover{border-color:var(--border3);color:var(--text)}
+.mic-btn.recording{background:rgba(239,68,68,.1);border-color:var(--red);color:var(--red);animation:micPulse 1.2s ease infinite;}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.3)}50%{box-shadow:0 0 0 6px rgba(239,68,68,0)}}
+.send-btn{width:38px;height:38px;background:var(--purple);border:none;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .2s;flex-shrink:0;box-shadow:0 2px 12px var(--purple-glow);}
+.send-btn:hover{opacity:.88}
+.typing{display:flex;gap:4px;align-items:center;padding:3px 0}
+.typing span{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:tbounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes tbounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+
+/* MOBILE OVERLAY */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .sidebar-toggle{display:flex}
+  .nik-right{
+    position:fixed;top:0;right:-260px;width:260px;height:100%;z-index:100;
+    border-left:1px solid var(--border);
+    background:var(--bg);
+    transition:right .3s ease;
+    padding-top:60px;
+  }
+  .nik-right.open{right:0}
+  .sidebar-overlay{display:block;}
+  .sidebar-overlay.open{display:block}
+  .msg-bubble{max-width:88%}
+  .chat-messages{padding:12px}
+  .chat-input-area{padding:8px 10px 12px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-icon">y!</div>
+    <span class="logo-text">youth! <span>space</span></span>
+  </div>
+  <div class="topbar-right">
+    <button class="theme-btn" onclick="toggleTheme()" title="Alternar tema">
+      <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="sidebar-toggle" onclick="toggleSidebar()" title="Painel">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<div class="app">
+  <div class="nik-chat">
+    <div class="nik-header">
+      <div class="nik-header-left">
+        <div class="nik-avatar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <div>
+          <div class="nik-name">Nik AI</div>
+          <div class="nik-status"><div class="online-dot"></div>Online · Pronto para ajudar</div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-messages" id="chat-window">
+      <div class="msg bot">
+        <div class="msg-bubble">
+          <div class="msg-bot-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg></div>
+          <div><p class="msg-text">Ola! Sou Nik, sua assistente de IA. Voce pode me enviar texto ou audio — estou aqui para ajudar!</p><span class="msg-time" id="initTime"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <div class="recording-bar" id="recordingBar">
+        <div class="rec-dot"></div>
+        <span class="rec-label">Gravando...</span>
+        <div class="rec-waveform" id="recWaveform"></div>
+        <span class="rec-timer" id="recTimer">0:00</span>
+        <button class="rec-cancel" onclick="cancelRecording()">Cancelar</button>
+        <button class="rec-send" onclick="stopAndPreview()">Parar</button>
+      </div>
+      <div class="audio-preview" id="audioPreview">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <span class="preview-label">Audio gravado</span>
+        <span class="preview-dur" id="previewDur">0:00</span>
+        <button class="preview-discard" onclick="discardAudio()">Descartar</button>
+        <button class="preview-send" onclick="sendAudioMessage()">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Enviar
+        </button>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="user-input" class="chat-input" placeholder="Digite ou grave um audio...">
+        <button class="mic-btn" id="micBtn" onclick="toggleRecording()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <button class="send-btn" onclick="sendMessage()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nik-right" id="nikRight">
+    <div class="nik-info-card">
+      <div class="nik-info-row"><span class="nik-info-lbl">Provider</span><span class="nik-info-val">n8n Webhook</span></div>
+      <div class="nik-info-row"><span class="nik-info-lbl">Status</span><span class="nik-info-val green">Online</span></div>
+      <div class="nik-info-row"><span class="nik-info-lbl">Audio</span><span class="nik-info-val green" id="audioStatus">Disponivel</span></div>
+    </div>
+    <div class="panel-card">
+      <div class="panel-card-title">Acoes Rapidas</div>
+      <div class="action-item" onclick="sendQuick('Me ajude a criar um plano de estudos')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Plano de estudos
+      </div>
+      <div class="action-item" onclick="sendQuick('Quais cursos voce recomenda?')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Recomendar cursos
+      </div>
+      <div class="action-item" onclick="sendQuick('Como melhoro meu desempenho?')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Melhorar desempenho
+      </div>
+    </div>
+    <div class="panel-card">
+      <div class="panel-card-title">Estatisticas</div>
+      <div class="stat-item">
+        <span class="stat-item-lbl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--purple-light)" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Conversas</span>
+        <span class="stat-item-val" id="nik-convs">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-item-lbl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Audios</span>
+        <span class="stat-item-val" id="nik-audios">0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WEBHOOK = 'https://n8nitalo-n8n.8iw79h.easypanel.host/webhook/youthtest';
+let nikConvs=0, nikAudios=0;
+
+function getNow(){const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');}
+function fmtDur(sec){const m=Math.floor(sec/60),s=sec%60;return m+':'+(s<10?'0':'')+s;}
+function set(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
+function updateStats(){set('nik-convs',nikConvs);set('nik-audios',nikAudios);}
+
+document.getElementById('initTime').textContent=getNow();
+
+/* TEMA */
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  const isLight=document.body.classList.contains('light');
+  document.getElementById('themeIcon').innerHTML=isLight
+    ?'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    :'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+
+/* SIDEBAR MOBILE */
+function toggleSidebar(){
+  document.getElementById('nikRight').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+function closeSidebar(){
+  document.getElementById('nikRight').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+/* CHAT */
+function sendQuick(txt){document.getElementById('user-input').value=txt;sendMessage();}
+
+async function sendMessage(){
+  const inp=document.getElementById('user-input');
+  const txt=inp.value.trim();if(!txt)return;
+  appendMsg('user',txt);inp.value='';
+  nikConvs++;updateStats();
+  const tid=appendTyping();
+  try{
+    const res=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chatInput:txt,type:'text'})});
+    const data=await res.json();
+    const reply=data.output||data.response||data.message||'Recebi sua mensagem!';
+    removeTyping(tid);appendMsg('bot',reply);
+  }catch{
+    removeTyping(tid);appendMsg('bot','Erro ao conectar. Verifique sua conexao e tente novamente.');
+  }
+}
+
+function appendMsg(role,text){
+  const w=document.getElementById('chat-window');
+  const d=document.createElement('div');d.className='msg '+role;
+  if(role==='bot')d.innerHTML=`<div class="msg-bubble"><div class="msg-bot-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg></div><div><p class="msg-text">${text}</p><span class="msg-time">${getNow()}</span></div></div>`;
+  else d.innerHTML=`<div class="msg-bubble"><p>${text}</p><span class="msg-time">${getNow()}</span></div>`;
+  w.appendChild(d);w.scrollTop=w.scrollHeight;
+}
+function appendTyping(){
+  const w=document.getElementById('chat-window');
+  const id='typing-'+Date.now();
+  const d=document.createElement('div');d.className='msg bot';d.id=id;
+  d.innerHTML=`<div class="msg-bubble"><div class="msg-bot-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div><div class="typing"><span></span><span></span><span></span></div></div>`;
+  w.appendChild(d);w.scrollTop=w.scrollHeight;return id;
+}
+function removeTyping(id){const e=document.getElementById(id);if(e)e.remove();}
+document.getElementById('user-input').addEventListener('keypress',e=>{if(e.key==='Enter')sendMessage();});
+
+/* AUDIO */
+let mediaRecorder=null,audioChunks=[],recordingBlob=null,recordingDuration=0,recordTimer=null,waveAnimFrame=null,analyserNode=null,audioCtx=null,micStream=null,isRecording=false;
+
+async function checkMic(){
+  try{
+    const devices=await navigator.mediaDevices.enumerateDevices();
+    const hasMic=devices.some(d=>d.kind==='audioinput');
+    if(!hasMic){const s=document.getElementById('audioStatus');s.textContent='Indisponivel';s.className='nik-info-val';}
+  }catch(e){}
+}
+function toggleRecording(){if(isRecording)stopAndPreview();else startRecording();}
+async function startRecording(){
+  try{micStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});}
+  catch(err){appendMsg('bot','Permissao de microfone negada.');return;}
+  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  const source=audioCtx.createMediaStreamSource(micStream);
+  analyserNode=audioCtx.createAnalyser();analyserNode.fftSize=64;
+  source.connect(analyserNode);
+  audioChunks=[];
+  const mimeType=MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':MediaRecorder.isTypeSupported('audio/webm')?'audio/webm':MediaRecorder.isTypeSupported('audio/ogg')?'audio/ogg':'audio/mp4';
+  mediaRecorder=new MediaRecorder(micStream,{mimeType});
+  mediaRecorder.ondataavailable=e=>{if(e.data.size>0)audioChunks.push(e.data);};
+  mediaRecorder.onstop=()=>{const ext=mimeType.includes('webm')?'webm':mimeType.includes('ogg')?'ogg':'mp4';recordingBlob=new Blob(audioChunks,{type:mimeType});recordingBlob._ext=ext;};
+  mediaRecorder.start(100);isRecording=true;recordingDuration=0;
+  document.getElementById('recordingBar').classList.add('active');
+  document.getElementById('audioPreview').classList.remove('active');
+  document.getElementById('micBtn').classList.add('recording');
+  set('recTimer','0:00');
+  recordTimer=setInterval(()=>{recordingDuration++;set('recTimer',fmtDur(recordingDuration));if(recordingDuration>=120)stopAndPreview();},1000);
+  animateWaveform();
+}
+function animateWaveform(){
+  if(!analyserNode)return;
+  const bufLen=analyserNode.frequencyBinCount,dataArr=new Uint8Array(bufLen);
+  const wf=document.getElementById('recWaveform');
+  if(!wf.children.length){for(let i=0;i<18;i++){const b=document.createElement('div');b.className='rec-wave-bar';b.style.height='4px';wf.appendChild(b);}}
+  function draw(){if(!isRecording)return;analyserNode.getByteFrequencyData(dataArr);wf.querySelectorAll('.rec-wave-bar').forEach((bar,i)=>{const idx=Math.floor(i*(bufLen/18));const h=Math.max(4,(dataArr[idx]/255)*18);bar.style.height=h+'px';bar.style.opacity=0.4+(dataArr[idx]/255)*0.6;});waveAnimFrame=requestAnimationFrame(draw);}
+  draw();
+}
+function stopAndPreview(){
+  if(!mediaRecorder||mediaRecorder.state==='inactive')return;
+  clearInterval(recordTimer);cancelAnimationFrame(waveAnimFrame);isRecording=false;
+  mediaRecorder.stop();micStream.getTracks().forEach(t=>t.stop());
+  if(audioCtx)audioCtx.close().catch(()=>{});
+  document.getElementById('micBtn').classList.remove('recording');
+  document.getElementById('recordingBar').classList.remove('active');
+  setTimeout(()=>{set('previewDur',fmtDur(recordingDuration));document.getElementById('audioPreview').classList.add('active');},150);
+}
+function cancelRecording(){
+  if(mediaRecorder&&mediaRecorder.state!=='inactive')mediaRecorder.stop();
+  clearInterval(recordTimer);cancelAnimationFrame(waveAnimFrame);isRecording=false;
+  if(micStream)micStream.getTracks().forEach(t=>t.stop());
+  if(audioCtx)audioCtx.close().catch(()=>{});
+  recordingBlob=null;
+  document.getElementById('micBtn').classList.remove('recording');
+  document.getElementById('recordingBar').classList.remove('active');
+  document.getElementById('audioPreview').classList.remove('active');
+  const wf=document.getElementById('recWaveform');if(wf)wf.innerHTML='';
+}
+function discardAudio(){
+  recordingBlob=null;
+  document.getElementById('audioPreview').classList.remove('active');
+  const wf=document.getElementById('recWaveform');if(wf)wf.innerHTML='';
+}
+function buildAudioWaveform(){
+  return Array.from({length:20},()=>`<div class="audio-bar" style="height:${4+Math.floor(Math.random()*18)}px"></div>`).join('');
+}
+async function sendAudioMessage(){
+  if(!recordingBlob){discardAudio();return;}
+  const blob=recordingBlob,dur=recordingDuration,ext=blob._ext||'webm';
+  discardAudio();appendAudioMsg(dur);
+  nikConvs++;nikAudios++;updateStats();
+  const tid=appendTyping();
+  try{
+    const base64=await blobToBase64(blob);
+    const formData=new FormData();
+    formData.append('audio',blob,`audio_${Date.now()}.${ext}`);
+    formData.append('type','audio');
+    formData.append('audioDuration',String(dur));
+    formData.append('audioMimeType',blob.type);
+    formData.append('audioExt',ext);
+    formData.append('audioBase64',base64);
+    const res=await fetch(WEBHOOK,{method:'POST',body:formData});
+    const data=await res.json();
+    const reply=data.output||data.response||data.message||'Audio recebido!';
+    removeTyping(tid);appendMsg('bot',reply);
+  }catch(err){
+    removeTyping(tid);appendMsg('bot','Audio recebido! Nao consegui processar agora — tente novamente.');
+  }
+}
+function appendAudioMsg(dur){
+  const w=document.getElementById('chat-window');
+  const d=document.createElement('div');d.className='msg user';
+  d.innerHTML=`<div class="msg-bubble" style="padding:9px 11px;background:var(--purple)"><div class="msg-audio-bubble"><button class="audio-play-btn"><svg width="9" height="9" viewBox="0 0 24 24" fill="white" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg></button><div class="audio-waveform">${buildAudioWaveform()}</div><span class="audio-duration">${fmtDur(dur)}</span></div><span class="msg-time">${getNow()}</span></div>`;
+  w.appendChild(d);w.scrollTop=w.scrollHeight;
+}
+function blobToBase64(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onloadend=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(blob);});}
+
+checkMic();
+</script>
+</body>
+</html>
